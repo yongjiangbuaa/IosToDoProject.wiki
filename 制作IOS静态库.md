@@ -78,3 +78,29 @@ Xcode中一个集合目标可以一次构建多个目标，包括命令行脚本
 
 在libImageFilters.a上再次选择Show in Finder查看结果。将Finder切换到列视图查看文件夹层次，可以看到一个包含库的通用版本的叫做Debug-Universal的新文件夹(或Release-Universal如果你构建了发布版本)，如下图:
 ![image](http://www.cocoachina.com/cms/uploads/allimg/131204/4196_131204100117_1.png)
+
+
+
+###调试静态库
+创建一个单视图工程Demo
+在demo右键加入文件 lib.xcodeproj。让静态库工程成为Demo的子工程
+![image](http://www.blog.montgomerie.net/user/files/easy-xcode-static-library-subprojects-and-submodules/SubprojectInTreeSmall.png)
+
+在demo，target的build phases里选择目标依赖，加入lib的target。这样demo编译依赖于lib。如图
+![image](http://www.blog.montgomerie.net/user/files/easy-xcode-static-library-subprojects-and-submodules/AddTargetDependencySmall.png)
+
+在target denpendences下边两行，点击Link Binary With Library。链接依赖库的二进制文件。在其中选择lib.a确定。
+![image](http://www.blog.montgomerie.net/user/files/easy-xcode-static-library-subprojects-and-submodules/AddLibraryToLinkSmall.png)
+
+
+在链接选项中Other link flags添加-ObjC and -all_load
+![image](http://www.blog.montgomerie.net/user/files/easy-xcode-static-library-subprojects-and-submodules/LinkerFlagsSmall.png)
+
+
+在头文件查找路径中添加库工程的头文件路径
+![image](http://www.blog.montgomerie.net/user/files/easy-xcode-static-library-subprojects-and-submodules/HeaderSearchPathsSmall.png)
+
+
+接下来可能找不到图片。加入lib.bundle.记住不要copy。保持引用。
+
+ 
